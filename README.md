@@ -1,6 +1,9 @@
 # Kubeflow Pipeline Exporter (kfp-exporter)
 
+[![CI Status](https://github.com/stackdesk/kubeflow-pipeline-exporter/actions/workflows/ci.yml/badge.svg)](https://github.com/stackdesk/kubeflow-pipeline-exporter/actions/workflows/ci.yml)
+[![Docker Publish](https://github.com/stackdesk/kubeflow-pipeline-exporter/actions/workflows/publish.yml/badge.svg)](https://github.com/stackdesk/kubeflow-pipeline-exporter/actions/workflows/publish.yml)
 [![Go](https://img.shields.io/badge/Go-1.25+-00ADD8?logo=go)](https://go.dev)
+[![Docker Pulls](https://img.shields.io/docker/pulls/stackdesk/kfp-exporter.svg)](https://hub.docker.com/r/stackdesk/kfp-exporter)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
 **Kubeflow Pipeline Exporter** is a Prometheus exporter for **Kubeflow Pipelines (KFP v2 / v2beta1)**. It scrapes the in-cluster `ml-pipeline` REST API and (optionally) Kubernetes Profile / Argo Workflow CRDs, then exposes live metrics on `:9146`.
