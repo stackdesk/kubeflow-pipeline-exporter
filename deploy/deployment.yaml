@@ -30,7 +30,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: kfp-exporter
-          image: ghcr.io/rckr2710/kfp-exporter:latest
+          image: rckr2710/kfp-exporter:latest
           imagePullPolicy: Always
           securityContext:
             allowPrivilegeEscalation: false

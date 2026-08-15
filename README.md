@@ -71,11 +71,11 @@ The dashboard includes:
 
 ### Image
 
-CI publishes `ghcr.io/<org>/kfp-exporter:latest` on push to `main`. Manifests use `ghcr.io/rckr2710/kfp-exporter:latest`. Make that GHCR package **public** once so clusters can pull without a secret.
+CI publishes `rckr2710/kfp-exporter:latest` on push to `main`. Manifests use `rckr2710/kfp-exporter:latest`.
 
 ```bash
-docker build -t ghcr.io/rckr2710/kfp-exporter:latest .
-# kind: kind load docker-image ghcr.io/rckr2710/kfp-exporter:latest --name <cluster>
+docker build -t rckr2710/kfp-exporter:latest .
+# kind: kind load docker-image rckr2710/kfp-exporter:latest --name <cluster>
 kubectl apply -k .
 ```
 
