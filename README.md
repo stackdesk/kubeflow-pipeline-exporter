@@ -1,9 +1,9 @@
-# kfp-exporter
+# Kubeflow Pipeline Exporter (kfp-exporter)
 
 [![Go](https://img.shields.io/badge/Go-1.25+-00ADD8?logo=go)](https://go.dev)
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-Prometheus exporter for **Kubeflow Pipelines (KFP v2 / v2beta1)**. It scrapes the in-cluster `ml-pipeline` REST API and (optionally) Kubernetes Profile / Argo Workflow CRDs, then exposes live metrics on `:9146`.
+**Kubeflow Pipeline Exporter** is a Prometheus exporter for **Kubeflow Pipelines (KFP v2 / v2beta1)**. It scrapes the in-cluster `ml-pipeline` REST API and (optionally) Kubernetes Profile / Argo Workflow CRDs, then exposes live metrics on `:9146`.
 
 ## What you get
 
@@ -15,14 +15,14 @@ Prometheus exporter for **Kubeflow Pipelines (KFP v2 / v2beta1)**. It scrapes th
 
 ## Deploy
 
-Kubeflow Pipelines v2 must already be running (`ml-pipeline` on port 8888). Then:
+Kubeflow Pipelines v2 must already be running (`ml-pipeline` on port 8888). Deploy the **Kubeflow Pipeline Exporter** with:
 
 ```bash
 kubectl apply -k .
 kubectl -n kubeflow rollout status deploy/kfp-exporter
 ```
 
-That creates the namespace (if needed), RBAC, the exporter, a Service with Prometheus scrape annotations, and a Grafana dashboard ConfigMap (`grafana_dashboard=1`).
+That creates the namespace (if needed), RBAC, the Kubeflow Pipeline Exporter deployment, a Service with Prometheus scrape annotations, and a Grafana dashboard ConfigMap (`grafana_dashboard=1`).
 
 ```bash
 kubectl -n kubeflow port-forward svc/kfp-exporter 9146:9146
@@ -93,7 +93,7 @@ Prometheus  --scrape-->  kfp-exporter :9146/metrics
           experiments, jobs)
 ```
 
-The exporter does **not** authenticate to the KFP API. Run it in-cluster next to `ml-pipeline:8888`.
+The Kubeflow Pipeline Exporter does **not** authenticate to the KFP API. Run it in-cluster next to `ml-pipeline:8888`.
 
 ## Exported metrics
 
@@ -209,6 +209,6 @@ internal/config/            # environment configuration
 ## Notes
 
 - **Standalone KFP** is handled automatically (`KFP_EXPORTER_DEDUP_STANDALONE=true`).
-- **Cardinality**: `kfp_run_info` and `kfp_workflow_info` grow with history. Turn off info metrics on large clusters.
-- **Istio / mTLS**: the exporter inherits sidecar injection from the `kubeflow` namespace so it can reach `ml-pipeline:8888`.
+- **Cardinality**: `kfp_run_info` and `kfp_workflow_info` grow with history. Turn off info metrics in Kubeflow Pipeline Exporter on large clusters.
+- **Istio / mTLS**: the Kubeflow Pipeline Exporter inherits sidecar injection from the `kubeflow` namespace so it can reach `ml-pipeline:8888`.
 - **RBAC**: workflow metrics need `get/list/watch` on `argoproj.io` Workflows. Missing Workflow CRDs are skipped; pipeline/run metrics still work.
