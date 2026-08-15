@@ -11,11 +11,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### 🚀 Release Highlights
 
-Release **v1.1.0** of **Kubeflow Pipeline Exporter (`kfp-exporter`)** updates the default container image registry to `rckr2710/kfp-exporter`, updates GitHub Actions CI/CD publishing workflows, and expands project documentation.
+Release **v1.1.0** of **Kubeflow Pipeline Exporter (`kfp-exporter`)** updates the default container image registry to `stackdesk/kfp-exporter`, updates GitHub Actions CI/CD publishing workflows, and expands project documentation.
 
 ### 🛠️ Changes & Improvements
-- **Container Registry Update**: Switched image registry target to `rckr2710/kfp-exporter:latest` in Kubernetes Deployment manifests (`deploy/deployment.yaml`), build scripts, and project documentation.
-- **CI/CD Workflow**: Updated GitHub Actions publish workflow (`.github/workflows/publish.yml`) to automatically push tags and `latest` images to Docker Hub repository `rckr2710/kfp-exporter`.
+- **Container Registry Update**: Switched image registry target to `stackdesk/kfp-exporter:latest` in Kubernetes Deployment manifests (`deploy/deployment.yaml`), build scripts, and project documentation.
+- **CI/CD Workflow**: Updated GitHub Actions publish workflow (`.github/workflows/publish.yml`) to automatically push tags and `latest` images to Docker Hub repository `stackdesk/kfp-exporter`.
 - **Documentation**: Standardized usage of **Kubeflow Pipeline Exporter** name across `README.md`, architecture descriptions, and deployment guides.
 
 ---
