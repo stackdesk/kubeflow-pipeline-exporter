@@ -1,0 +1,458 @@
+{
+  "annotations": { "list": [ { "builtIn": 1, "datasource": { "type": "grafana", "uid": "-- Grafana --" }, "enable": true, "hide": true, "iconColor": "rgba(0, 211, 255, 1)", "name": "Annotations & Alerts", "type": "dashboard" } ] },
+  "editable": true,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "refresh": "30s",
+  "schemaVersion": 39,
+  "tags": ["kubeflow", "kfp", "pipelines"],
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "hide": 0,
+        "includeAll": false,
+        "label": "Prometheus",
+        "multi": false,
+        "name": "datasource",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "type": "datasource"
+      },
+      {
+        "current": {},
+        "datasource": { "type": "prometheus", "uid": "${datasource}" },
+        "definition": "label_values(kfp_pipelines_total, namespace)",
+        "includeAll": true,
+        "label": "Namespace",
+        "multi": true,
+        "name": "namespace",
+        "options": [],
+        "query": { "qryType": 1, "query": "label_values(kfp_pipelines_total, namespace)", "refId": "PrometheusVariableQueryEditor-VariableQuery" },
+        "refresh": 2,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": { "from": "now-1h", "to": "now" },
+  "timezone": "",
+  "title": "Kubeflow Pipelines Exporter",
+  "uid": "kfp-exporter",
+  "version": 1,
+  "panels": [
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 }, "id": 100, "title": "Overview — Counts", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "blue" }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 4, "w": 3, "x": 0, "y": 1 }, "id": 1,
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_namespaces_total", "refId": "A" } ],
+      "title": "Profiles", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "purple" }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 4, "w": 3, "x": 3, "y": 1 }, "id": 2,
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "sum(kfp_pipelines_total{namespace=~\"$namespace\"})", "refId": "A" } ],
+      "title": "Pipelines", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "All pipeline runs present (every state).",
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "green" }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 4, "w": 4, "x": 6, "y": 1 }, "id": 3,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "sum(kfp_runs_present_total{namespace=~\"$namespace\"}) or vector(0)", "legendFormat": "total", "refId": "A" } ],
+      "title": "Total Runs Present", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Runs currently in RUNNING state.",
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "thresholds": { "mode": "absolute", "steps": [ { "color": "blue", "value": null }, { "color": "orange", "value": 1 } ] }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 4, "w": 4, "x": 10, "y": 1 }, "id": 33,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "sum(kfp_runs_running{namespace=~\"$namespace\"}) or vector(0)", "legendFormat": "running", "refId": "A" } ],
+      "title": "Currently Running", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "yellow" }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 4, "w": 3, "x": 14, "y": 1 }, "id": 4,
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "sum(kfp_recurring_runs_total{namespace=~\"$namespace\"}) or vector(0)", "refId": "A" } ],
+      "title": "Recurring Runs", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "orange" }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 4, "w": 3, "x": 17, "y": 1 }, "id": 5,
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "sum(kfp_workflows_total{namespace=~\"$namespace\"}) or vector(0)", "refId": "A" } ],
+      "title": "Workflows", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "mappings": [ { "type": "value", "options": { "0": { "text": "DOWN", "color": "red" }, "1": { "text": "UP", "color": "green" } } } ], "thresholds": { "mode": "absolute", "steps": [ { "color": "red", "value": null }, { "color": "green", "value": 1 } ] } }, "overrides": [] },
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 1 }, "id": 6,
+      "options": { "colorMode": "background", "graphMode": "none", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_up", "refId": "A" } ],
+      "title": "KFP API", "type": "stat"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 5 }, "id": 101, "title": "Profiles / Namespaces", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "fixed", "fixedColor": "blue" }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 6 }, "id": 10,
+      "options": { "colorMode": "background", "graphMode": "area", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "textMode": "auto" },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_namespaces_total", "refId": "A" } ],
+      "title": "Profile Count", "type": "stat"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Names of all discovered Kubeflow profiles / namespaces.",
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "custom": { "align": "left", "filterable": true }, "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null } ] } }, "overrides": [] },
+      "gridPos": { "h": 6, "w": 18, "x": 6, "y": 6 }, "id": 11,
+      "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Profile", "desc": false } ] },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_profile_info", "format": "table", "instant": true, "refId": "A" } ],
+      "transformations": [ { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "job": true, "instance": true, "Value": true }, "renameByName": { "profile": "Profile" } } } ],
+      "title": "Profile Names", "type": "table"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 12 }, "id": 102, "title": "Pipelines", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "lineInterpolation": "stepAfter", "fillOpacity": 15, "showPoints": "auto", "lineWidth": 2, "spanNulls": true, "stacking": { "mode": "none", "group": "A" } }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 13 }, "id": 20,
+      "options": { "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_pipelines_total{namespace=~\"$namespace\"}", "legendFormat": "{{namespace}}", "refId": "A" } ],
+      "title": "Pipeline Count per Namespace", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Every pipeline name and how many runs used it (usage).",
+      "fieldConfig": { "defaults": { "color": { "mode": "continuous-GrYlRd" }, "custom": { "align": "left", "cellOptions": { "type": "auto" }, "filterable": true }, "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null } ] } },
+        "overrides": [ { "matcher": { "id": "byName", "options": "Runs (usage)" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "gradient", "valueDisplayMode": "text" } }, { "id": "custom.width", "value": 150 } ] } ] },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 13 }, "id": 21,
+      "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Runs (usage)", "desc": true } ], "footer": { "show": true, "reducer": ["sum"], "fields": ["Runs (usage)"] } },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_pipeline_runs_total{namespace=~\"$namespace\"}", "format": "table", "instant": true, "refId": "A" } ],
+      "transformations": [ { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "job": true, "instance": true }, "indexByName": { "pipeline": 0, "namespace": 1, "Value": 2 }, "renameByName": { "namespace": "Namespace", "pipeline": "Pipeline", "Value": "Runs (usage)" } } } ],
+      "title": "Pipeline Names & Usage", "type": "table"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Pipelines that have FAILED or ERROR runs, with the failure count.",
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "custom": { "align": "left", "filterable": true }, "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "red", "value": 1 } ] } },
+        "overrides": [ { "matcher": { "id": "byName", "options": "Failed runs" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background" } } ] } ] },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 13 }, "id": 22,
+      "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Failed runs", "desc": true } ] },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_pipeline_failed_runs_total{namespace=~\"$namespace\"} > 0", "format": "table", "instant": true, "refId": "A" } ],
+      "transformations": [ { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "job": true, "instance": true }, "indexByName": { "pipeline": 0, "namespace": 1, "Value": 2 }, "renameByName": { "namespace": "Namespace", "pipeline": "Pipeline", "Value": "Failed runs" } } } ],
+      "title": "Failed Pipelines", "type": "table"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 21 }, "id": 103, "title": "Runs", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Total runs present (all states) and how many are currently RUNNING, per namespace. Same layout as Pipeline Count.",
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "lineInterpolation": "stepAfter", "fillOpacity": 15, "showPoints": "auto", "lineWidth": 2, "spanNulls": true, "stacking": { "mode": "none", "group": "A" } }, "unit": "short" },
+        "overrides": [ { "matcher": { "id": "byRegexp", "options": "/running/" }, "properties": [ { "id": "color", "value": { "mode": "fixed", "fixedColor": "orange" } } ] } ] },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 22 }, "id": 30,
+      "options": { "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "pluginVersion": "11.0.0",
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_runs_present_total{namespace=~\"$namespace\"}", "legendFormat": "{{namespace}} present", "refId": "A" },
+        { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_runs_running{namespace=~\"$namespace\"}", "legendFormat": "{{namespace}} running", "refId": "B" }
+      ],
+      "title": "Total Runs Present & Currently Running", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Names of individual pipeline runs.",
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "custom": { "align": "left", "filterable": true }, "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null } ] } },
+        "overrides": [ { "matcher": { "id": "byName", "options": "State" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-text" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "SUCCEEDED": { "color": "green" }, "FAILED": { "color": "red" }, "RUNNING": { "color": "blue" }, "PENDING": { "color": "yellow" } } } ] } ] } ] },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 22 }, "id": 31,
+      "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Run", "desc": false } ] },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_run_info{namespace=~\"$namespace\"}", "format": "table", "instant": true, "refId": "A" } ],
+      "transformations": [ { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "job": true, "instance": true, "Value": true, "run_id": true }, "indexByName": { "run": 0, "state": 1, "pipeline": 2, "namespace": 3 }, "renameByName": { "namespace": "Namespace", "run": "Run", "state": "State", "pipeline": "Pipeline" } } } ],
+      "title": "Run Names", "type": "table"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Individual runs in FAILED or ERROR state.",
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "custom": { "align": "left", "filterable": true }, "thresholds": { "mode": "absolute", "steps": [ { "color": "red", "value": null } ] } }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 22 }, "id": 32,
+      "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Run", "desc": false } ] },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_run_info{namespace=~\"$namespace\",state=~\"FAILED|ERROR\"}", "format": "table", "instant": true, "refId": "A" } ],
+      "transformations": [ { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "job": true, "instance": true, "Value": true, "run_id": true }, "indexByName": { "run": 0, "pipeline": 1, "state": 2, "namespace": 3 }, "renameByName": { "namespace": "Namespace", "run": "Run", "state": "State", "pipeline": "Pipeline" } } } ],
+      "title": "Failed Runs", "type": "table"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 30 }, "id": 104, "title": "Recurring Runs", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "bars", "fillOpacity": 70, "lineWidth": 1, "stacking": { "mode": "normal", "group": "A" } }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 8, "x": 0, "y": 31 }, "id": 40,
+      "options": { "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "sum by (status) (kfp_recurring_runs_total{namespace=~\"$namespace\"})", "legendFormat": "{{status}}", "refId": "A" } ],
+      "title": "Recurring Run Count by Status", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Names of recurring runs (jobs). Empty if none are defined.",
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "custom": { "align": "left", "filterable": true }, "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null } ] } }, "overrides": [] },
+      "gridPos": { "h": 7, "w": 8, "x": 8, "y": 31 }, "id": 41,
+      "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Recurring Run", "desc": false } ] },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_recurring_run_info{namespace=~\"$namespace\"}", "format": "table", "instant": true, "refId": "A" } ],
+      "transformations": [ { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "job": true, "instance": true, "Value": true, "recurring_run_id": true }, "indexByName": { "recurring_run": 0, "pipeline": 1, "status": 2, "namespace": 3 }, "renameByName": { "namespace": "Namespace", "recurring_run": "Recurring Run", "status": "Status", "pipeline": "Pipeline" } } } ],
+      "title": "Recurring Run Names", "type": "table"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Recurring jobs that spawned FAILED or ERROR child runs.",
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "custom": { "align": "left", "filterable": true }, "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null }, { "color": "red", "value": 1 } ] } },
+        "overrides": [ { "matcher": { "id": "byName", "options": "Failed child runs" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-background" } } ] } ] },
+      "gridPos": { "h": 7, "w": 8, "x": 16, "y": 31 }, "id": 42,
+      "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Failed child runs", "desc": true } ] },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_recurring_run_failed_runs_total{namespace=~\"$namespace\"} > 0", "format": "table", "instant": true, "refId": "A" } ],
+      "transformations": [ { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "job": true, "instance": true }, "indexByName": { "recurring_run": 0, "pipeline": 1, "namespace": 2, "Value": 3 }, "renameByName": { "namespace": "Namespace", "recurring_run": "Recurring Run", "pipeline": "Pipeline", "Value": "Failed child runs" } } } ],
+      "title": "Failed Recurring Runs", "type": "table"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 38 }, "id": 105, "title": "Workflows", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "hideFrom": { "legend": false, "tooltip": false, "viz": false } }, "unit": "short" },
+        "overrides": [ { "matcher": { "id": "byName", "options": "Succeeded" }, "properties": [ { "id": "color", "value": { "mode": "fixed", "fixedColor": "green" } } ] }, { "matcher": { "id": "byName", "options": "Failed" }, "properties": [ { "id": "color", "value": { "mode": "fixed", "fixedColor": "red" } } ] }, { "matcher": { "id": "byName", "options": "Running" }, "properties": [ { "id": "color", "value": { "mode": "fixed", "fixedColor": "blue" } } ] } ] },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 39 }, "id": 50,
+      "options": { "legend": { "displayMode": "table", "placement": "bottom", "showLegend": true, "values": ["value"] }, "pieType": "donut", "reduceOptions": { "calcs": ["lastNotNull"], "fields": "", "values": false }, "tooltip": { "mode": "single", "sort": "none" } },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "sum by (phase) (kfp_workflows_total{namespace=~\"$namespace\"})", "legendFormat": "{{phase}}", "refId": "A" } ],
+      "title": "Workflow Count by Phase", "type": "piechart"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Names of Argo Workflows backing runs.",
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "custom": { "align": "left", "filterable": true }, "thresholds": { "mode": "absolute", "steps": [ { "color": "green", "value": null } ] } },
+        "overrides": [ { "matcher": { "id": "byName", "options": "Phase" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "color-text" } }, { "id": "mappings", "value": [ { "type": "value", "options": { "Succeeded": { "color": "green" }, "Failed": { "color": "red" }, "Running": { "color": "blue" } } } ] } ] } ] },
+      "gridPos": { "h": 8, "w": 16, "x": 8, "y": 39 }, "id": 51,
+      "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Workflow", "desc": false } ] },
+      "pluginVersion": "11.0.0",
+      "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_workflow_info{namespace=~\"$namespace\"}", "format": "table", "instant": true, "refId": "A" } ],
+      "transformations": [ { "id": "organize", "options": { "excludeByName": { "Time": true, "__name__": true, "job": true, "instance": true, "Value": true }, "indexByName": { "workflow": 0, "phase": 1, "run_name": 2, "namespace": 3 }, "renameByName": { "namespace": "Namespace", "workflow": "Workflow", "phase": "Phase", "run_name": "Run" } } } ],
+      "title": "Workflow Names", "type": "table"
+    },
+
+    { "collapsed": false, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 47 }, "id": 106, "title": "Pipeline Resource Usage (per namespace)", "type": "row" },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "lineInterpolation": "stepAfter", "fillOpacity": 10, "showPoints": "auto", "lineWidth": 2, "spanNulls": true, "stacking": { "mode": "none", "group": "A" } }, "unit": "short" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 48 }, "id": 60,
+      "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "pluginVersion": "11.0.0",
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_pipeline_cpu_requests_cores{namespace=~\"$namespace\"}", "legendFormat": "{{namespace}} / {{pipeline}} req", "refId": "A" },
+        { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_pipeline_cpu_limits_cores{namespace=~\"$namespace\"}", "legendFormat": "{{namespace}} / {{pipeline}} lim", "refId": "B" }
+      ],
+      "title": "CPU Usage per Pipeline (cores)", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "lineInterpolation": "stepAfter", "fillOpacity": 10, "showPoints": "auto", "lineWidth": 2, "spanNulls": true, "stacking": { "mode": "none", "group": "A" } }, "unit": "bytes" }, "overrides": [] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 48 }, "id": 61,
+      "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+      "pluginVersion": "11.0.0",
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_pipeline_memory_requests_bytes{namespace=~\"$namespace\"}", "legendFormat": "{{namespace}} / {{pipeline}} req", "refId": "A" },
+        { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_pipeline_memory_limits_bytes{namespace=~\"$namespace\"}", "legendFormat": "{{namespace}} / {{pipeline}} lim", "refId": "B" }
+      ],
+      "title": "Memory Usage per Pipeline", "type": "timeseries"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "CPU requests and limits per pipeline name and namespace (from Argo Workflow container specs).",
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "custom": { "align": "left", "filterable": true }, "decimals": 3, "thresholds": { "mode": "absolute", "steps": [ { "color": "blue", "value": null } ] }, "unit": "none" },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Pipeline" }, "properties": [ { "id": "unit", "value": "string" }, { "id": "decimals", "value": 0 } ] },
+          { "matcher": { "id": "byName", "options": "Namespace" }, "properties": [ { "id": "unit", "value": "string" }, { "id": "decimals", "value": 0 } ] },
+          { "matcher": { "id": "byName", "options": "Requests (cores)" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "gradient", "valueDisplayMode": "text" } }, { "id": "min", "value": 0 } ] },
+          { "matcher": { "id": "byName", "options": "Limits (cores)" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "gradient", "valueDisplayMode": "text" } }, { "id": "min", "value": 0 } ] }
+        ] },
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 56 }, "id": 62,
+      "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Requests (cores)", "desc": true } ], "footer": { "show": true, "reducer": ["sum"], "fields": ["Requests (cores)", "Limits (cores)"] } },
+      "pluginVersion": "11.0.0",
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "label_join(kfp_pipeline_cpu_requests_cores{namespace=~\"$namespace\"}, \"row\", \"/\", \"namespace\", \"pipeline\")", "format": "table", "instant": true, "refId": "Requests" },
+        { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "label_join(kfp_pipeline_cpu_limits_cores{namespace=~\"$namespace\"}, \"row\", \"/\", \"namespace\", \"pipeline\")", "format": "table", "instant": true, "refId": "Limits" }
+      ],
+      "transformations": [
+        { "id": "filterFieldsByName", "options": { "include": { "pattern": "^(row|namespace|pipeline|Value.*)$" } } },
+        { "id": "joinByField", "options": { "byField": "row", "mode": "outer" } },
+        { "id": "organize", "options": { "excludeByName": { "row": true, "namespace 1": true, "pipeline 1": true }, "indexByName": { "pipeline": 0, "namespace": 1, "Value #Requests": 2, "Value #Limits": 3 }, "renameByName": { "pipeline": "Pipeline", "namespace": "Namespace", "Value #Requests": "Requests (cores)", "Value #Limits": "Limits (cores)", "Value": "Requests (cores)", "Value 1": "Limits (cores)" } } }
+      ],
+      "title": "CPU Usage by Pipeline", "type": "table"
+    },
+    {
+      "datasource": { "type": "prometheus", "uid": "${datasource}" },
+      "description": "Memory requests and limits per pipeline name and namespace (from Argo Workflow container specs).",
+      "fieldConfig": { "defaults": { "color": { "mode": "thresholds" }, "custom": { "align": "left", "filterable": true }, "thresholds": { "mode": "absolute", "steps": [ { "color": "purple", "value": null } ] }, "unit": "bytes" },
+        "overrides": [
+          { "matcher": { "id": "byName", "options": "Pipeline" }, "properties": [ { "id": "unit", "value": "string" } ] },
+          { "matcher": { "id": "byName", "options": "Namespace" }, "properties": [ { "id": "unit", "value": "string" } ] },
+          { "matcher": { "id": "byName", "options": "Requests" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "gradient", "valueDisplayMode": "text" } }, { "id": "min", "value": 0 } ] },
+          { "matcher": { "id": "byName", "options": "Limits" }, "properties": [ { "id": "custom.cellOptions", "value": { "type": "gauge", "mode": "gradient", "valueDisplayMode": "text" } }, { "id": "min", "value": 0 } ] }
+        ] },
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 56 }, "id": 63,
+      "options": { "showHeader": true, "cellHeight": "sm", "sortBy": [ { "displayName": "Requests", "desc": true } ], "footer": { "show": true, "reducer": ["sum"], "fields": ["Requests", "Limits"] } },
+      "pluginVersion": "11.0.0",
+      "targets": [
+        { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "label_join(kfp_pipeline_memory_requests_bytes{namespace=~\"$namespace\"}, \"row\", \"/\", \"namespace\", \"pipeline\")", "format": "table", "instant": true, "refId": "Requests" },
+        { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "label_join(kfp_pipeline_memory_limits_bytes{namespace=~\"$namespace\"}, \"row\", \"/\", \"namespace\", \"pipeline\")", "format": "table", "instant": true, "refId": "Limits" }
+      ],
+      "transformations": [
+        { "id": "filterFieldsByName", "options": { "include": { "pattern": "^(row|namespace|pipeline|Value.*)$" } } },
+        { "id": "joinByField", "options": { "byField": "row", "mode": "outer" } },
+        { "id": "organize", "options": { "excludeByName": { "row": true, "namespace 1": true, "pipeline 1": true }, "indexByName": { "pipeline": 0, "namespace": 1, "Value #Requests": 2, "Value #Limits": 3 }, "renameByName": { "pipeline": "Pipeline", "namespace": "Namespace", "Value #Requests": "Requests", "Value #Limits": "Limits", "Value": "Requests", "Value 1": "Limits" } } }
+      ],
+      "title": "Memory Usage by Pipeline", "type": "table"
+    },
+
+    { "collapsed": true, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 64 }, "id": 107, "title": "Exporter Runtime — Go", "type": "row",
+      "panels": [
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 15, "lineWidth": 2, "spanNulls": true }, "unit": "short" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 8, "x": 0, "y": 65 }, "id": 70,
+          "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "go_goroutines{job=\"kfp-exporter\"}", "legendFormat": "goroutines", "refId": "A" }, { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "go_threads{job=\"kfp-exporter\"}", "legendFormat": "OS threads", "refId": "B" } ],
+          "title": "Goroutines / Threads", "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 10, "lineWidth": 2, "spanNulls": true }, "unit": "bytes" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 8, "x": 8, "y": 65 }, "id": 71,
+          "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "go_memstats_heap_inuse_bytes{job=\"kfp-exporter\"}", "legendFormat": "heap in-use", "refId": "A" }, { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "go_memstats_heap_sys_bytes{job=\"kfp-exporter\"}", "legendFormat": "heap sys", "refId": "B" }, { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "go_memstats_next_gc_bytes{job=\"kfp-exporter\"}", "legendFormat": "next GC", "refId": "C" } ],
+          "title": "Go Heap Memory", "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 10, "lineWidth": 2, "spanNulls": true }, "unit": "s" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 8, "x": 16, "y": 65 }, "id": 72,
+          "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "go_gc_duration_seconds{job=\"kfp-exporter\", quantile=\"0.5\"}", "legendFormat": "p50", "refId": "A" }, { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "go_gc_duration_seconds{job=\"kfp-exporter\", quantile=\"1\"}", "legendFormat": "max", "refId": "B" } ],
+          "title": "GC Pause", "type": "timeseries"
+        }
+      ]
+    },
+    { "collapsed": true, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 65 }, "id": 108, "title": "Exporter Process", "type": "row",
+      "panels": [
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 20, "lineWidth": 2, "spanNulls": true }, "unit": "short" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 8, "x": 0, "y": 66 }, "id": 80,
+          "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "rate(process_cpu_seconds_total{job=\"kfp-exporter\"}[5m])", "legendFormat": "CPU cores", "refId": "A" } ],
+          "title": "CPU Usage (cores)", "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 10, "lineWidth": 2, "spanNulls": true }, "unit": "bytes" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 8, "x": 8, "y": 66 }, "id": 81,
+          "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "process_resident_memory_bytes{job=\"kfp-exporter\"}", "legendFormat": "RSS", "refId": "A" }, { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "process_virtual_memory_bytes{job=\"kfp-exporter\"}", "legendFormat": "virtual", "refId": "B" } ],
+          "title": "Process Memory", "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 10, "lineWidth": 2, "spanNulls": true }, "unit": "short" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 8, "x": 16, "y": 66 }, "id": 82,
+          "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "process_open_fds{job=\"kfp-exporter\"}", "legendFormat": "open fds", "refId": "A" }, { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "process_max_fds{job=\"kfp-exporter\"}", "legendFormat": "max fds", "refId": "B" } ],
+          "title": "File Descriptors", "type": "timeseries"
+        }
+      ]
+    },
+    { "collapsed": true, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 66 }, "id": 109, "title": "Scrape & Handler", "type": "row",
+      "panels": [
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 20, "lineWidth": 2, "spanNulls": true, "stacking": { "mode": "normal", "group": "A" } }, "unit": "reqps" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 8, "x": 0, "y": 67 }, "id": 90,
+          "options": { "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "rate(promhttp_metric_handler_requests_total[5m])", "legendFormat": "HTTP {{code}}", "refId": "A" } ],
+          "title": "Metrics Handler Requests", "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 10, "lineWidth": 2, "spanNulls": true }, "unit": "s" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 8, "x": 8, "y": 67 }, "id": 91,
+          "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "kfp_scrape_duration_seconds", "legendFormat": "{{target}} ({{namespace}})", "refId": "A" } ],
+          "title": "KFP Scrape Duration by Target", "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 10, "lineWidth": 2, "spanNulls": true }, "unit": "short" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 8, "x": 16, "y": 67 }, "id": 92,
+          "options": { "legend": { "calcs": ["lastNotNull"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "up{job=\"kfp-exporter\"}", "legendFormat": "exporter up", "refId": "A" }, { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "scrape_samples_scraped{job=\"kfp-exporter\"}", "legendFormat": "samples scraped", "refId": "B" } ],
+          "title": "Exporter Up / Samples", "type": "timeseries"
+        }
+      ]
+    },
+    { "collapsed": true, "gridPos": { "h": 1, "w": 24, "x": 0, "y": 67 }, "id": 110, "title": "Prometheus Server", "type": "row",
+      "panels": [
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 15, "lineWidth": 2, "spanNulls": true }, "unit": "short" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 12, "x": 0, "y": 68 }, "id": 111,
+          "options": { "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "prometheus_tsdb_head_series", "legendFormat": "active series", "refId": "A" } ],
+          "title": "TSDB Head Series", "type": "timeseries"
+        },
+        {
+          "datasource": { "type": "prometheus", "uid": "${datasource}" },
+          "fieldConfig": { "defaults": { "color": { "mode": "palette-classic" }, "custom": { "drawStyle": "line", "fillOpacity": 15, "lineWidth": 2, "spanNulls": true }, "unit": "reqps" }, "overrides": [] },
+          "gridPos": { "h": 7, "w": 12, "x": 12, "y": 68 }, "id": 112,
+          "options": { "legend": { "calcs": ["lastNotNull"], "displayMode": "table", "placement": "bottom", "showLegend": true }, "tooltip": { "mode": "multi", "sort": "desc" } },
+          "pluginVersion": "11.0.0",
+          "targets": [ { "datasource": { "type": "prometheus", "uid": "${datasource}" }, "expr": "sum by (handler) (rate(prometheus_http_requests_total[5m]))", "legendFormat": "{{handler}}", "refId": "A" } ],
+          "title": "Prometheus HTTP Requests", "type": "timeseries"
+        }
+      ]
+    }
+  ]
+}

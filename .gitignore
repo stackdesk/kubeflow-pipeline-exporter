@@ -1,0 +1,37 @@
+# Binaries
+kfp-exporter
+kfp-exporter.exe
+*.exe
+*.exe.log
+*.dll
+*.so
+*.dylib
+
+# Test binary built by `go test -c`
+*.test
+
+# Output of the go coverage tool
+*.out
+coverage.html
+
+# OS specific files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V160
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local cluster / ad-hoc test fixtures (not part of the published project)
+.test/
+
+# Temporary directories
+scratch/
+temp_repo/

@@ -1,0 +1,99 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kfp-exporter
+  namespace: kubeflow
+  labels:
+    app: kfp-exporter
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kfp-exporter
+  template:
+    metadata:
+      labels:
+        app: kfp-exporter
+        app.kubernetes.io/name: kfp-exporter
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9146"
+        prometheus.io/path: "/metrics"
+    spec:
+      serviceAccountName: kfp-exporter
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: kfp-exporter
+          image: ghcr.io/rckr2710/kfp-exporter:latest
+          imagePullPolicy: Always
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          ports:
+            - name: metrics
+              containerPort: 9146
+          env:
+            - name: KFP_API_ENDPOINT
+              value: "http://ml-pipeline.kubeflow.svc.cluster.local:8888"
+            - name: KFP_EXPORTER_LISTEN_ADDR
+              value: ":9146"
+            - name: KFP_EXPORTER_DISCOVER_PROFILES
+              value: "true"
+            - name: KFP_EXPORTER_INCLUDE_WORKFLOWS
+              value: "true"
+            - name: KFP_EXPORTER_INCLUDE_RESOURCE_METRICS
+              value: "true"
+            - name: KFP_EXPORTER_INCLUDE_INFO_METRICS
+              value: "true"
+            - name: KFP_EXPORTER_HTTP_TIMEOUT_SECONDS
+              value: "15"
+            - name: KFP_EXPORTER_FALLBACK_NAMESPACE
+              value: "kubeflow"
+            - name: KFP_EXPORTER_DEDUP_STANDALONE
+              value: "true"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            initialDelaySeconds: 5
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: metrics
+            initialDelaySeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kfp-exporter
+  namespace: kubeflow
+  labels:
+    app: kfp-exporter
+    app.kubernetes.io/name: kfp-exporter
+  annotations:
+    prometheus.io/scrape: "true"
+    prometheus.io/port: "9146"
+    prometheus.io/path: "/metrics"
+spec:
+  selector:
+    app: kfp-exporter
+  ports:
+    - name: metrics
+      port: 9146
+      targetPort: metrics

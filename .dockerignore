@@ -1,0 +1,14 @@
+.git
+.gitignore
+.github
+.test
+dashboards
+deploy
+docs
+*.md
+Makefile
+kustomization.yaml
+Dockerfile
+.dockerignore
+kfp-exporter
+kfp-exporter.exe
