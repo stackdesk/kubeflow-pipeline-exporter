@@ -1,6 +1,6 @@
 package collector
 
-import "kfp-exporter/internal/kfpclient"
+import "github.com/stackdesk/kubeflow-pipeline-exporter/internal/kfpclient"
 
 // resolveNamespaces picks which namespaces to list as profiles, falling back
 // so a default install still scrapes something when Profile CRs are absent.

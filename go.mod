@@ -1,4 +1,4 @@
-module kfp-exporter
+module github.com/stackdesk/kubeflow-pipeline-exporter
 
 go 1.25.0
 

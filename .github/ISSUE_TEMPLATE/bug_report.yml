@@ -1,0 +1,58 @@
+name: Bug Report
+description: Create a report to help us improve Kubeflow Pipeline Exporter
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to fill out this bug report!
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what the bug is.
+      placeholder: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected Behavior
+      description: A clear and concise description of what you expected to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps To Reproduce
+      description: Steps to reproduce the behavior.
+      placeholder: |
+        1. Deploy kfp-exporter using 'kubectl apply -k .'
+        2. Query /metrics on port 9146
+        3. See error
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Deployment Mode
+      options:
+        - Multi-user Kubeflow (with Profiles)
+        - Standalone Kubeflow Pipelines (KFP standalone)
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Component Versions
+      description: Versions of kfp-exporter, Kubeflow Pipelines, and Kubernetes.
+      placeholder: kfp-exporter v1.1.0, KFP v2.2.0, K8s v1.29
+    validations:
+      required: false
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant Logs / Output
+      description: Please copy and paste any relevant log output or metrics snippets.
+      render: shell

@@ -71,11 +71,11 @@ The dashboard includes:
 
 ### Image
 
-CI publishes `rckr2710/kfp-exporter:latest` on push to `main`. Manifests use `rckr2710/kfp-exporter:latest`.
+CI publishes `stackdesk/kfp-exporter:latest` on push to `main`. Manifests use `stackdesk/kfp-exporter:latest`.
 
 ```bash
-docker build -t rckr2710/kfp-exporter:latest .
-# kind: kind load docker-image rckr2710/kfp-exporter:latest --name <cluster>
+docker build -t stackdesk/kfp-exporter:latest .
+# kind: kind load docker-image stackdesk/kfp-exporter:latest --name <cluster>
 kubectl apply -k .
 ```
 

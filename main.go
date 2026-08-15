@@ -13,10 +13,10 @@ import (
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 
-	"kfp-exporter/internal/collector"
-	"kfp-exporter/internal/config"
-	"kfp-exporter/internal/k8sclient"
-	"kfp-exporter/internal/kfpclient"
+	"github.com/stackdesk/kubeflow-pipeline-exporter/internal/collector"
+	"github.com/stackdesk/kubeflow-pipeline-exporter/internal/config"
+	"github.com/stackdesk/kubeflow-pipeline-exporter/internal/k8sclient"
+	"github.com/stackdesk/kubeflow-pipeline-exporter/internal/kfpclient"
 )
 
 func main() {

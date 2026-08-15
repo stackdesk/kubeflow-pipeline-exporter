@@ -8,9 +8,9 @@ import (
 
 	"github.com/prometheus/client_golang/prometheus"
 
-	"kfp-exporter/internal/config"
-	"kfp-exporter/internal/k8sclient"
-	"kfp-exporter/internal/kfpclient"
+	"github.com/stackdesk/kubeflow-pipeline-exporter/internal/config"
+	"github.com/stackdesk/kubeflow-pipeline-exporter/internal/k8sclient"
+	"github.com/stackdesk/kubeflow-pipeline-exporter/internal/kfpclient"
 )
 
 const namespace = "kfp" // metric name prefix: kfp_*

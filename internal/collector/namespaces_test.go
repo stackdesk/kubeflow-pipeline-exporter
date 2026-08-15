@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"kfp-exporter/internal/kfpclient"
+	"github.com/stackdesk/kubeflow-pipeline-exporter/internal/kfpclient"
 )
 
 func TestResolveNamespaces(t *testing.T) {
