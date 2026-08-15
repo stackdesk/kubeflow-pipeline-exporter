@@ -71,7 +71,7 @@ The dashboard includes:
 
 ### Image
 
-CI publishes `stackdesk/kfp-exporter:latest` on push to `main`. Manifests use `stackdesk/kfp-exporter:latest`.
+CI publishes container images to **Docker Hub** (`stackdesk/kfp-exporter:latest`) and **GitHub Packages** (`ghcr.io/stackdesk/kubeflow-pipeline-exporter:latest`) on push to `main` and tag releases. Manifests use `stackdesk/kfp-exporter:latest`.
 
 ```bash
 docker build -t stackdesk/kfp-exporter:latest .
